@@ -1,0 +1,95 @@
+<div style="
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fafafa;
+    font-family: Arial;">
+
+    <h3 style="margin-bottom: 20px; font-size: 24px; text-align: center;">
+        Update Task
+    </h3>
+
+    <form method="POST" style="display: flex; flex-direction: column; gap: 18px;">
+        {% csrf_token %}
+
+        <!-- Render all other form fields (except the checkbox) -->
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            {% for field in form %}
+                {% if field.name != "complete" %}
+                    <div>
+                        <label style="font-weight: bold; margin-bottom: 5px; display: block;">
+                            {{ field.label }}
+                        </label>
+                        {{ field }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- Custom Styled Checkbox -->
+        <div class="checkbox-wrapper">
+            {{ form.complete.label_tag }}
+            {{ form.complete }}
+        </div>
+
+        <button type="submit"
+            style="
+                padding: 12px;
+                background: #0d6efd;
+                color: #fff;
+                border: none;
+                border-radius: 6px;
+                font-size: 16px;
+                cursor: pointer;">
+            Update Task
+        </button>
+    </form>
+</div>
+
+<!-- Styles -->
+<style>
+    /* Text inputs, textarea, select */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea,
+    select {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #bbb;
+        border-radius: 6px;
+        font-size: 15px;
+        transition: 0.2s ease;
+        box-sizing: border-box;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        border-color: #0d6efd;
+        outline: none;
+        box-shadow: 0 0 4px rgba(13, 110, 253, 0.4);
+    }
+
+    /* Checkbox styling */
+    .checkbox-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .checkbox-wrapper label {
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+    .checkbox-wrapper input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: #0d6efd; /* Modern checkbox color */
+    }
+</style>

@@ -1,0 +1,48 @@
+<div style="max-width: 400px; margin: 40px auto; padding: 20px; 
+            border: 1px solid #ddd; border-radius: 8px; 
+            font-family: Arial; background: #fafafa;">
+
+    <p style="font-size: 18px; font-weight: bold; margin-bottom: 20px;">
+        Are you sure you want to delete <span style="color: #c00;">"{{ item }}"</span>?
+    </p>
+
+    <div style="display: flex; gap: 10px;">
+
+    <!-- Cancel -->
+    <a href="{% url 'tasks:list' %}"
+       style="
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 45px;
+            background: #6c757d;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 16px;
+       ">
+        Cancel
+    </a>
+
+    <!-- Delete -->
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit"
+                style="
+                    width: 120px;
+                    height: 45px;
+                    background: #dc3545;
+                    color: #fff;
+                    border: none;
+                    border-radius: 6px;
+                    font-size: 16px;
+                    cursor: pointer;
+                ">
+            Delete
+        </button>
+    </form>
+
+</div>
+
+</div>
